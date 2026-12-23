@@ -1,4 +1,5 @@
 from .character import *
+from .bullet import Bullet
 
 class Hero(Character):
     def __init__(self, width, height, name, x, y, speed):
@@ -8,6 +9,8 @@ class Hero(Character):
         self.is_crawling = False
         self.is_hold_weapone = False
         self.count_live = 3
+        self.heart = Image(BLOCK_SIZE, BLOCK_SIZE, "hero/stats/heart.png", 0, BLOCK_GAP)
+        self.empty_heart = Image(BLOCK_SIZE, BLOCK_SIZE, "hero/stats/empty_heart.png", 0, BLOCK_GAP)
 
         self.anim_move_right = self.create_animation_list("hero/run", 6, False)
         self.anim_move_left = self.create_animation_list("hero/run", 6, True)
@@ -31,6 +34,8 @@ class Hero(Character):
                 map1.MAP_X += self.speed
                 for enemy in map1.list_enemy:
                     enemy.x += self.speed
+                for bullet in map1.list_bullet:
+                    bullet.x += self.speed
         elif self.list_key[pygame.K_d] and self.can_move_right:
             self.direction = "r"
             self.move_anim()
@@ -40,6 +45,8 @@ class Hero(Character):
                 map1.MAP_X -= self.speed
                 for enemy in map1.list_enemy:
                     enemy.x -= self.speed
+                for bullet in map1.list_bullet:
+                    bullet.x -= self.speed
         elif not self.is_crawling and self.jump_counter == 0 and self.can_fall == False:
             self.play_animation(8, self.anim_breath)
         if self.can_fall and self.jump_counter == 0: 
@@ -79,6 +86,23 @@ class Hero(Character):
 
     def damage(self):
         self.count_live -= 1
+
+    def show_stats(self):
+        for count in range(1, 4):
+            if count > self.count_live:
+                self.empty_heart.x = BLOCK_SIZE * count
+                self.empty_heart.show_image()
+            else:
+                self.heart.x = BLOCK_SIZE * count
+                self.heart.show_image()
+
+    def shoot(self):
+        if self.is_hold_weapone and not self.is_crawling:
+            if self.direction == "r":
+                bullet = Bullet(self.x + self.width * 0.5, self.y + self.height * 0.3, "r")
+            else:
+                bullet = Bullet(self.x + self.width * 0.5 - BLOCK_SIZE, self.y + self.height * 0.3, "l")
+            map1.list_bullet.append(bullet)
 
 main_hero = Hero(1.6 * BLOCK_SIZE, 1.6 * BLOCK_SIZE, "hero.png", BLOCK_SIZE, 0, BLOCK_SIZE//10)
 # SCREEN_H - 2.6 * BLOCK_SIZE

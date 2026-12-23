@@ -9,6 +9,7 @@ class Map:
         self.create_collision()
         self.MAP_X = 0
         self.list_enemy = []
+        self.list_bullet = []
     def show_map(self):
         for layer in self.tilemap.visible_layers:
             if layer.name != "collision":
