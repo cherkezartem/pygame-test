@@ -8,6 +8,7 @@ class Map:
         self.tilemap = pytmx.load_pygame(self.path)
         self.create_collision()
         self.MAP_X = 0
+        self.list_enemy = []
     def show_map(self):
         for layer in self.tilemap.visible_layers:
             if layer.name != "collision":

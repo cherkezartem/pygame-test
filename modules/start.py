@@ -1,7 +1,7 @@
 from .settings import *
 from .image import *
 from .map import *
-from .hero import hero
+from .characters import *
 
 def start_game():
     run = True
@@ -10,9 +10,15 @@ def start_game():
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
                 run = False
+            elif event.type == pygame.KEYDOWN:
+                if event.key == pygame.K_e:
+                    main_hero.is_hold_weapone = not main_hero.is_hold_weapone
         bg.show_image()
         map1.show_map()
-        hero.move()
-        hero.show_image()
+        main_hero.move()
+        main_hero.show_image()
+        for enemy in map1.list_enemy:
+            enemy.animation()
+            enemy.show_image()
         clock.tick(60)
         pygame.display.flip()
